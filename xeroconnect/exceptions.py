@@ -1,5 +1,7 @@
 """Custom exceptions for XeroConnect."""
 
+from __future__ import annotations
+
 
 class XeroConnectError(Exception):
     """Base exception for all XeroConnect errors."""
