@@ -52,6 +52,7 @@ First public release of XeroConnect — a lightweight Python client for core Xer
 
 ### Notes
 
+- Published to [PyPI](https://pypi.org/project/xeroconnect/0.1.0/) as `xeroconnect==0.1.0`.
 - Responses are returned as plain JSON dictionaries — no ORM or data models.
 - Token storage, webhooks, and background sync are out of scope for this release.
 - Xero uses `POST` for invoice updates; this client follows that behaviour.

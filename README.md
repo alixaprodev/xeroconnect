@@ -1,5 +1,9 @@
 # XeroConnect
 
+[![PyPI version](https://img.shields.io/pypi/v/xeroconnect.svg)](https://pypi.org/project/xeroconnect/)
+[![Python versions](https://img.shields.io/pypi/pyversions/xeroconnect.svg)](https://pypi.org/project/xeroconnect/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A lightweight Python client for core [Xero Accounting API](https://developer.xero.com/documentation/api/api-overview) workflows.
 
 XeroConnect is **not** a full Xero SDK, ERP, or sync engine. It wraps a focused set of endpoints — OAuth, invoices, contacts, payments, and Profit & Loss reports — with a small API surface and a single runtime dependency (`httpx`).
@@ -72,6 +76,8 @@ Use the [official Xero Python SDK](https://github.com/XeroAPI/xero-python) when 
 | Profit & Loss | `client.reports.profit_and_loss()` |
 
 ## Installation
+
+Install from [PyPI](https://pypi.org/project/xeroconnect/0.1.0/):
 
 ```bash
 pip install xeroconnect
@@ -275,4 +281,5 @@ Release history is in [CHANGELOG.md](CHANGELOG.md).
 
 H. Ali — [haxratali0@gmail.com](mailto:haxratali0@gmail.com)
 
-GitHub: [https://github.com/alixaprodev/xeroconnect](https://github.com/alixaprodev/xeroconnect)
+- PyPI: [https://pypi.org/project/xeroconnect/](https://pypi.org/project/xeroconnect/)
+- GitHub: [https://github.com/alixaprodev/xeroconnect](https://github.com/alixaprodev/xeroconnect)
