@@ -1,0 +1,61 @@
+name: Feature Request
+description: Suggest a new endpoint or improvement
+title: "[Feature]: "
+labels:
+  - enhancement
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        XeroConnect covers a focused subset of the Xero API. Please explain the real-world use case so we can evaluate fit.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What problem are you trying to solve? Who benefits?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How would you expect the API to look?
+      render: python
+    validations:
+      required: true
+
+  - type: input
+    id: xero-endpoint
+    attributes:
+      label: Xero API endpoint
+      description: Link to the relevant Xero API documentation if applicable
+      placeholder: "https://developer.xero.com/documentation/api/..."
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: How important is this to you?
+      options:
+        - Nice to have
+        - Would unblock my project
+        - Critical for production use
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Have you considered workarounds or other libraries?
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope alignment
+      options:
+        - label: This is a single Xero endpoint or small group of related endpoints
+        - label: I understand XeroConnect is not a full SDK and may decline broad requests
+        - label: I am willing to contribute a pull request if the feature is accepted
