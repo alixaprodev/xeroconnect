@@ -40,3 +40,15 @@ def test_list_payments_with_filters(httpx_mock, client):
     assert request.url.params["where"] == 'Status=="AUTHORISED"'
     assert request.url.params["order"] == "Date DESC"
     assert request.url.params["pageSize"] == "50"
+
+
+def test_get_payment(httpx_mock, client):
+    httpx_mock.add_response(
+        url="https://api.xero.com/api.xro/2.0/Payments/pay-abc",
+        method="GET",
+        json={"Payments": [{"PaymentID": "pay-abc"}]},
+    )
+
+    result = client.payments.get("pay-abc")
+
+    assert result["Payments"][0]["PaymentID"] == "pay-abc"

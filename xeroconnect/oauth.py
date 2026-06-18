@@ -114,6 +114,18 @@ class OAuthClient:
         _raise_for_status(response, url, auth_error=True)
         return response.json()
 
+    def get_tenant_id(self, access_token: str, *, index: int = 0) -> str:
+        """Return the tenant ID for a connected organisation."""
+        connections = self.get_connections(access_token)
+        if not connections:
+            raise XeroAuthError("No Xero organisations connected")
+        try:
+            return connections[index]["tenantId"]
+        except (IndexError, KeyError, TypeError) as exc:
+            raise XeroAuthError(
+                f"Could not resolve tenant ID at index {index}"
+            ) from exc
+
     def close(self) -> None:
         if self._owns_client and self._client is not None:
             self._client.close()

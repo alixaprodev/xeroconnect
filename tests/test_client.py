@@ -6,6 +6,7 @@ from xeroconnect import (
     XeroAPIError,
     XeroClient,
     XeroConnectError,
+    XeroConnectionError,
     XeroRateLimitError,
     XeroValidationError,
 )

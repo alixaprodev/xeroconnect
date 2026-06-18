@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import httpx
 
 from xeroconnect.resources.contacts import ContactsResource
@@ -21,12 +23,14 @@ class XeroClient:
         *,
         timeout: float = 30.0,
         client: httpx.Client | None = None,
+        access_token_provider: Callable[[], str] | None = None,
     ):
         self._transport = XeroTransport(
             access_token,
             tenant_id,
             timeout=timeout,
             client=client,
+            access_token_provider=access_token_provider,
         )
         self.invoices = InvoicesResource(self._transport)
         self.contacts = ContactsResource(self._transport)

@@ -26,6 +26,8 @@ class ReportsResource:
         tracking_option_id: str | None = None,
         tracking_category_id2: str | None = None,
         tracking_option_id2: str | None = None,
+        standard_layout: bool | None = None,
+        payments_only: bool | None = None,
     ) -> dict[str, Any]:
         """Fetch a Profit and Loss report."""
         params: dict[str, Any] = {}
@@ -45,4 +47,8 @@ class ReportsResource:
             params["trackingCategoryID2"] = tracking_category_id2
         if tracking_option_id2 is not None:
             params["trackingOptionID2"] = tracking_option_id2
+        if standard_layout is not None:
+            params["standardLayout"] = str(standard_layout).lower()
+        if payments_only is not None:
+            params["paymentsOnly"] = str(payments_only).lower()
         return self._transport.get(PROFIT_AND_LOSS_PATH, params=params or None)

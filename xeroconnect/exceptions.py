@@ -9,6 +9,18 @@ class XeroConnectError(Exception):
         super().__init__(self.message)
 
 
+class XeroConnectionError(XeroConnectError):
+    """Raised when an HTTP request cannot be completed due to network issues."""
+
+    def __init__(
+        self,
+        message: str = "Connection to Xero failed",
+        endpoint: str | None = None,
+    ):
+        self.endpoint = endpoint
+        super().__init__(message)
+
+
 class XeroAuthError(XeroConnectError):
     """Raised when OAuth or authentication fails."""
 
@@ -53,7 +65,9 @@ class XeroRateLimitError(XeroAPIError):
         endpoint: str = "",
         response_body: str | None = None,
         xero_message: str | None = None,
+        retry_after: int | None = None,
     ):
+        self.retry_after = retry_after
         super().__init__(message, status_code, endpoint, response_body, xero_message)
 
 
@@ -67,5 +81,7 @@ class XeroValidationError(XeroAPIError):
         endpoint: str = "",
         response_body: str | None = None,
         xero_message: str | None = None,
+        validation_errors: list[str] | None = None,
     ):
+        self.validation_errors = validation_errors
         super().__init__(message, status_code, endpoint, response_body, xero_message)

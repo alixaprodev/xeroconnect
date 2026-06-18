@@ -75,3 +75,36 @@ def test_update_invoice(httpx_mock, client):
     import json
 
     assert json.loads(request.content) == payload
+
+
+def test_update_invoice_with_wrap(httpx_mock, client):
+    httpx_mock.add_response(
+        url="https://api.xero.com/api.xro/2.0/Invoices/inv-abc",
+        method="POST",
+        json={"Invoices": [{"InvoiceID": "inv-abc", "Status": "AUTHORISED"}]},
+    )
+
+    client.invoices.update(
+        "inv-abc",
+        {"InvoiceID": "inv-abc", "Status": "AUTHORISED"},
+        wrap=True,
+    )
+
+    import json
+
+    request = httpx_mock.get_request()
+    body = json.loads(request.content)
+    assert body == {"Invoices": [{"InvoiceID": "inv-abc", "Status": "AUTHORISED"}]}
+
+
+def test_list_invoices_with_offset(httpx_mock, client):
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.xero\.com/api\.xro/2\.0/Invoices"),
+        method="GET",
+        json={"Invoices": []},
+    )
+
+    client.invoices.list(offset=100)
+
+    request = httpx_mock.get_request()
+    assert request.url.params["offset"] == "100"

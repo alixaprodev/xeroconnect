@@ -117,3 +117,36 @@ def test_token_exchange_auth_error(httpx_mock, oauth_client):
 
     assert exc_info.value.status_code == 401
     assert exc_info.value.endpoint == "https://identity.xero.com/connect/token"
+
+
+def test_get_tenant_id(httpx_mock, oauth_client):
+    httpx_mock.add_response(
+        url="https://api.xero.com/connections",
+        method="GET",
+        json=[
+            {"tenantId": "tenant-1", "tenantName": "Org One"},
+            {"tenantId": "tenant-2", "tenantName": "Org Two"},
+        ],
+    )
+    httpx_mock.add_response(
+        url="https://api.xero.com/connections",
+        method="GET",
+        json=[
+            {"tenantId": "tenant-1", "tenantName": "Org One"},
+            {"tenantId": "tenant-2", "tenantName": "Org Two"},
+        ],
+    )
+
+    assert oauth_client.get_tenant_id("access-token") == "tenant-1"
+    assert oauth_client.get_tenant_id("access-token", index=1) == "tenant-2"
+
+
+def test_get_tenant_id_empty_connections(httpx_mock, oauth_client):
+    httpx_mock.add_response(
+        url="https://api.xero.com/connections",
+        method="GET",
+        json=[],
+    )
+
+    with pytest.raises(XeroAuthError, match="No Xero organisations connected"):
+        oauth_client.get_tenant_id("access-token")

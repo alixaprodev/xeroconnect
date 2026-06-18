@@ -1,5 +1,7 @@
 """Tests for contact resource."""
 
+import re
+
 import pytest
 
 from xeroconnect import XeroClient
@@ -23,3 +25,18 @@ def test_get_contact(httpx_mock, client):
 
     request = httpx_mock.get_request()
     assert request.headers["xero-tenant-id"] == "tenant-123"
+
+
+def test_list_contacts(httpx_mock, client):
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.xero\.com/api\.xro/2\.0/Contacts"),
+        method="GET",
+        json={"Contacts": [{"ContactID": "c-1"}]},
+    )
+
+    result = client.contacts.list(page=1, offset=50)
+
+    assert len(result["Contacts"]) == 1
+    request = httpx_mock.get_request()
+    assert request.url.params["page"] == "1"
+    assert request.url.params["offset"] == "50"
